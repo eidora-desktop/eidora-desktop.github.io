@@ -298,7 +298,7 @@ def page(title, content, path, *, noindex=False, stylesheet_revision="", heading
 <title>{escape(title)} — EIDORA</title>
 {robots}
 <link rel="canonical" href="https://www.eidora.org/{path}/">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/release-pages.css?v={stylesheet_revision}">
 </head><body>
 <a class="skip-link" href="#main">Skip to content</a>
