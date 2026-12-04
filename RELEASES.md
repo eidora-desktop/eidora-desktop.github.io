@@ -1,21 +1,10 @@
 # EIDORA downloads and releases
 
-## Distribution paused
+## Distribution status
 
-EIDORA 0.3.0 will be the first official release. Until it is ready, the homepage,
-`/releases/`, and `/experimental/` show “Coming soon” with no installer or Store
-links. `/download/` redirects to the homepage downloads section.
-
-The catalog is intentionally empty: every `latest` value is `null` and `releases`
-is `{}`. This also withdraws all app-update recommendations without changing the
-feed schema. Previous application GitHub releases are unpublished drafts; their assets and
-version tags are preserved. Starter datasets remain separate. Website changes do not unpublish the
-Microsoft Store listing or prevent Store-managed updates.
-
-Do not restore withdrawn pre-launch releases. To resume distribution, publish and
-verify 0.3.0, then follow the steps below. Catalog entries restore download cards
-and release pages automatically; update the homepage resource card, this status,
-the README, and the publication regression to reflect availability.
+EIDORA 0.3.0 is the first official release, available for macOS Apple Silicon,
+Intel Mac, Linux x64 and Windows through Microsoft Store. Previous pre-launch releases remain withdrawn;
+do not restore them to the catalog.
 
 ## Update catalog
 
@@ -122,7 +111,7 @@ channel labels. It does not automatically recommend every new experimental build
 
 When changing a platform recommendation, update the explicit
 publication regression in `tests/test_site.py`
-(`test_distribution_pause_removes_downloads_and_update_recommendations`), including its name and
+(`test_stable_release_recommends_all_platforms`), including its name and
 expected per-platform versions. For staggered releases, assert the intended mixed
 recommendations instead of requiring every platform to have the same version.
 

@@ -1,4 +1,4 @@
-"""Build a static Pages artifact; no browser JavaScript or third-party packages."""
+"""Build a static Pages artifact without third-party packages."""
 import argparse
 import hashlib
 from html import escape
@@ -147,6 +147,7 @@ def cards(catalog, *, checksums=False, experimental=False):
 
 def landing_cards(catalog):
     """Keep one homepage card per OS, with architecture/format choices inside."""
+    placeholders = not any(catalog["latest"].values())
     groups = (
         ("macOS", (("macos-arm64", "Apple Silicon (M-Series)", "dmg"),
                    ("macos-x86_64", "Intel (older Macs)", "dmg"))),
@@ -159,6 +160,8 @@ def landing_cards(catalog):
         parts.append(f'<article class="download-card"><div class="platform-heading"><h3>{title}</h3></div>')
         versions = sorted({catalog["latest"][key] for key, _, _ in options
                            if catalog["latest"][key]}, key=version_tuple, reverse=True)
+        if placeholders:
+            parts.append('<p class="release-meta">Version 0.3.0 · Coming soon</p>')
         for version in versions:
             release = catalog["releases"][version]
             channel = release["channel"].capitalize()
@@ -174,7 +177,10 @@ def landing_cards(catalog):
                           if item["format"] == extension), None) if platform else None
             parts.append('<div class="installer">')
             if not platform or (extension and asset is None):
-                parts.append(f'<span class="installer-label">{escape(label)}</span><span class="download-pending">Coming soon</span>')
+                if placeholders:
+                    parts.append(f'<a class="download-link download-primary download-placeholder" aria-disabled="true">{escape(label)}{action_icon(store=extension is None)}</a><p class="release-meta">Link coming soon</p>')
+                else:
+                    parts.append(f'<span class="installer-label">{escape(label)}</span><span class="download-pending">Coming soon</span>')
             else:
                 url = asset["url"] if asset else store_app_url(platform)
                 target = ' target="_blank" rel="noopener noreferrer"' if asset else ''
@@ -190,6 +196,8 @@ def landing_cards(catalog):
             parts.append('</div>')
             if platform and "store_url" in platform:
                 parts.append('<div class="installer">' + store_installer_link(platform) + '<p class="release-meta" title="Downloads EIDORA during installation.">Windows x64 · Web installer</p></div>')
+            elif placeholders and key == "windows-x86_64":
+                parts.append('<div class="installer"><a class="download-link download-primary download-placeholder" aria-disabled="true">Download installer (.exe)' + action_icon() + '</a><p class="release-meta">Link coming soon</p></div>')
         parts.append(f'<div class="download-card-footer"><p class="release-meta">{escape(" · ".join(requirements))}</p>')
         for version in versions:
             label = f"Release notes · {version}" if len(versions) > 1 else "Release notes"
@@ -340,7 +348,7 @@ def render_landing_downloads(index, catalog, experimental_catalog=None):
     if any(catalog["latest"].values()) or (experimental_catalog and any(experimental_catalog["latest"].values())):
         downloads += '<p class="download-footnote"><a href="/releases/">Release notes, checksums, and installation details</a></p>'
     else:
-        downloads = COMING_SOON
+        downloads += '<p class="download-footnote">EIDORA 0.3.0 will be our first official release. Download links will be added here.</p>'
     return before + START + downloads + END + after
 
 
