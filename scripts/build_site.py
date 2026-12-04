@@ -92,12 +92,12 @@ def download_details(platform, *, checksums=False, release=None):
             )
     parts.append('</div><div class="download-details">')
     if release is not None:
-        parts.append(f'<p class="release-meta">Version {release["version"]} · {release["published_at"]} · {release["channel"].capitalize()}</p>')
+        parts.append(f'<p class="release-meta">Version {release["version"]} | {release["published_at"]} | {release["channel"].capitalize()}</p>')
     parts.append(f'<p class="release-meta">{escape(platform["requirements"])}</p>')
     if "downloads" in platform:
         for asset in platform["downloads"]:
             label = {"dmg": "DMG", "deb": "DEB"}.get(asset["format"], asset["format"])
-            parts.append(f'<div class="installer"><p class="release-meta">{escape(label)} · {asset["size"] / 1024**2:.1f}&nbsp;MiB</p>')
+            parts.append(f'<div class="installer"><p class="release-meta">{escape(label)} | {asset["size"] / 1024**2:.1f}&nbsp;MiB</p>')
             if checksums:
                 parts.append(f'<details class="checksum"><summary>SHA-256 checksum</summary><code>{asset["sha256"]}</code></details>')
             parts.append('</div>')
@@ -161,11 +161,11 @@ def landing_cards(catalog):
         versions = sorted({catalog["latest"][key] for key, _, _ in options
                            if catalog["latest"][key]}, key=version_tuple, reverse=True)
         if placeholders:
-            parts.append('<p class="release-meta">Version 0.3.0 · Coming soon</p>')
+            parts.append('<p class="release-meta">Version 0.3.0 | Coming soon</p>')
         for version in versions:
             release = catalog["releases"][version]
             channel = release["channel"].capitalize()
-            parts.append(f'<p class="release-meta">Version {version} · {release["published_at"]} · {channel}</p>')
+            parts.append(f'<p class="release-meta">Version {version} | {release["published_at"]} | {channel}</p>')
         requirements = []
         for key, label, extension in options:
             version = catalog["latest"][key]
@@ -186,21 +186,21 @@ def landing_cards(catalog):
                 target = ' target="_blank" rel="noopener noreferrer"' if asset else ''
                 action_label = f"Download EIDORA {version} — {label}" if asset else "Open EIDORA in Microsoft Store"
                 parts.append(f'<a class="download-link download-primary" href="{escape(url, quote=True)}"{target} aria-label="{escape(action_label, quote=True)}">{escape(label)}{action_icon(store=not asset)}</a>')
-                meta = f'{asset["format"].upper() if extension != "AppImage" else "AppImage"} · {asset["size"] / 1024**2:.1f}&nbsp;MiB' if asset else "Windows x64"
+                meta = f'{asset["format"].upper() if extension != "AppImage" else "AppImage"} | {asset["size"] / 1024**2:.1f}&nbsp;MiB' if asset else "Windows x64"
                 if len(versions) > 1:
-                    meta += f' · v{version}'
+                    meta += f' | v{version}'
                 if not asset:
                     parts.append(f'<p class="release-meta installer-meta"><span>{meta}</span>{store_browser_link(platform)}</p>')
                 else:
                     parts.append(f'<p class="release-meta">{meta}</p>')
             parts.append('</div>')
             if platform and "store_url" in platform:
-                parts.append('<div class="installer">' + store_installer_link(platform) + '<p class="release-meta" title="Downloads EIDORA during installation.">Windows x64 · Web installer</p></div>')
+                parts.append('<div class="installer">' + store_installer_link(platform) + '<p class="release-meta" title="Downloads EIDORA during installation.">Windows x64 | Web installer</p></div>')
             elif placeholders and key == "windows-x86_64":
                 parts.append('<div class="installer"><a class="download-link download-primary download-placeholder" aria-disabled="true">Download installer (.exe)' + action_icon() + '</a><p class="release-meta">Link coming soon</p></div>')
-        parts.append(f'<div class="download-card-footer"><p class="release-meta">{escape(" · ".join(requirements))}</p>')
+        parts.append(f'<div class="download-card-footer"><p class="release-meta">{escape(" | ".join(requirements))}</p>')
         for version in versions:
-            label = f"Release notes · {version}" if len(versions) > 1 else "Release notes"
+            label = f"Release notes | {version}" if len(versions) > 1 else "Release notes"
             parts.append(f'<a class="download-link" href="/releases/#v{version}">{label}</a>')
         parts.append('</div></article>')
     parts.append('</div>')
@@ -232,8 +232,8 @@ def experimental_downloads(catalog):
         action_label = f"Download EIDORA {version} — {label}" if asset else "Open EIDORA in Microsoft Store"
         meta = escape(description)
         if asset:
-            meta += f' · {asset["size"] / 1024**2:.1f}&nbsp;MiB'
-        meta += f' · v{version}'
+            meta += f' | {asset["size"] / 1024**2:.1f}&nbsp;MiB'
+        meta += f' | v{version}'
         return (
             f'<div class="prototype-option"><a class="prototype-button" href="{escape(url, quote=True)}"{target} '
             f'aria-label="{escape(action_label, quote=True)}">'
@@ -245,7 +245,7 @@ def experimental_downloads(catalog):
     parts.append('<div class="prototype-options">' + option("macos-arm64", "Apple Silicon (M-Series)", "DMG", "dmg") + option("macos-x86_64", "Intel (older Macs)", "DMG", "dmg") + '</div>')
     mac_requirements = {catalog["releases"][version]["platforms"][key]["requirements"]
                         for key in ("macos-arm64", "macos-x86_64") if (version := catalog["latest"][key])}
-    parts.append(f'<div class="prototype-card-footer"><p>{escape(" · ".join(sorted(mac_requirements)) or "macOS 15 or later")}</p>')
+    parts.append(f'<div class="prototype-card-footer"><p>{escape(" | ".join(sorted(mac_requirements)) or "macOS 15 or later")}</p>')
     parts.append('<details class="prototype-help"><summary>Which Mac do I have?</summary><p>Open Apple menu → About This Mac. If “Chip” says Apple M-series, choose Apple Silicon. If “Processor” says Intel, choose Intel.</p></details></div></article>')
 
     windows_version = catalog["latest"]["windows-x86_64"]
@@ -255,10 +255,10 @@ def experimental_downloads(catalog):
         windows_platform = catalog["releases"][windows_version]["platforms"]["windows-x86_64"]
         parts.append('<div class="prototype-options">' + option("windows-x86_64", "Microsoft Store", "Windows x64")
                      + '<div class="prototype-option">' + store_installer_link(windows_platform, css_class="prototype-button")
-                     + '<p class="prototype-option-meta" title="Downloads EIDORA during installation.">Windows x64 · Web installer</p></div></div>')
+                     + '<p class="prototype-option-meta" title="Downloads EIDORA during installation.">Windows x64 | Web installer</p></div></div>')
     else:
         parts.append('<div class="prototype-coming-soon"><span>Coming soon</span><p>No experimental Windows download yet.</p></div>')
-    windows_requirement = catalog["releases"][windows_version]["platforms"]["windows-x86_64"]["requirements"] if windows_version else "Windows 10 or 11 · x64"
+    windows_requirement = catalog["releases"][windows_version]["platforms"]["windows-x86_64"]["requirements"] if windows_version else "Windows 10 or 11 | x64"
     parts.append(f'<div class="prototype-card-footer"><p>{escape(windows_requirement)}</p></div></article>')
 
     parts.append('<article class="prototype-card" id="linux-x86_64" aria-labelledby="prototype-linux"><h2 id="prototype-linux">Linux</h2>')
@@ -274,7 +274,7 @@ def experimental_downloads(catalog):
         if not version:
             continue
         platform = catalog["releases"][version]["platforms"][key]
-        parts.append(f'<section class="prototype-technical"><h3>{PLATFORMS[key][0]} · v{version}</h3><p>{escape(platform["requirements"])}</p>')
+        parts.append(f'<section class="prototype-technical"><h3>{PLATFORMS[key][0]} | v{version}</h3><p>{escape(platform["requirements"])}</p>')
         if key == "linux-x86_64":
             parts.append('<p>Native installation and other distributions remain unverified. Make the AppImage executable before running it; install the DEB with your package manager.</p>')
         for asset in platform.get("downloads", []):
@@ -283,8 +283,8 @@ def experimental_downloads(catalog):
     parts.append('</div></details>')
     for version in sorted(catalog["releases"], key=version_tuple, reverse=True):
         release = catalog["releases"][version]
-        parts.append(f'<details class="prototype-extra" id="v{version}"><summary>Release notes · {version}</summary><div class="prototype-extra-body">')
-        parts.append(f'<p class="prototype-note-date">{release["published_at"]} · {release["channel"].capitalize()}</p>' + release_notes_html(release["notes"]))
+        parts.append(f'<details class="prototype-extra" id="v{version}"><summary>Release notes | {version}</summary><div class="prototype-extra-body">')
+        parts.append(f'<p class="prototype-note-date">{release["published_at"]} | {release["channel"].capitalize()}</p>' + release_notes_html(release["notes"]))
         parts.append(f'<p><a href="https://github.com/eidora-desktop/EIDORA/releases/tag/v{version}" target="_blank" rel="noopener noreferrer">View this release on GitHub</a></p></div></details>')
     parts.append('</div><p class="prototype-public-link"><a href="/#downloads">Back to current downloads</a></p></div>')
     return "".join(parts)
@@ -307,7 +307,7 @@ def page(title, content, path, *, noindex=False, stylesheet_revision="", heading
 <img class="wordmark" src="/assets/brand/eidora_wordmark.svg" alt="EIDORA" width="136" height="24"></a>
 <nav aria-label="Main navigation"><a href="/#downloads">Downloads</a><a href="/releases/">Releases</a></nav></header>
 <main id="main" class="wrap release-page"><h1>{escape(heading or title)}</h1>{content}</main>
-<footer class="site-footer wrap"><p>EIDORA · The Embedding Space Explorer</p><a href="https://github.com/eidora-desktop/EIDORA" target="_blank" rel="noopener noreferrer">Source code</a></footer>
+<footer class="site-footer wrap"><p>EIDORA | The Embedding Space Explorer</p><a href="https://github.com/eidora-desktop/EIDORA" target="_blank" rel="noopener noreferrer">Source code</a></footer>
 </body></html>'''
 
 
@@ -319,7 +319,7 @@ def history(catalog, *, experimental=False):
     parts = []
     for version in sorted(catalog["releases"], key=version_tuple, reverse=True):
         release = catalog["releases"][version]
-        parts.append(f'<article class="release-entry" id="v{version}"><h2>EIDORA {version}</h2><p>{release["published_at"]} · {release["channel"].capitalize()}</p>')
+        parts.append(f'<article class="release-entry" id="v{version}"><h2>EIDORA {version}</h2><p>{release["published_at"]} | {release["channel"].capitalize()}</p>')
         if release["channel"] in ("prototype", "preview"):
             parts.append(f'<p>{PROTOTYPE_NOTICE}</p>')
         parts.append(release_notes_html(release["notes"]))
@@ -384,7 +384,7 @@ def build(source=ROOT):
 <p><a href="/#downloads">Back to current downloads</a></p></section>'''
     series_overview = '''<section class="release-series" id="v0.2" aria-labelledby="series-02-title">
 <h2 id="series-02-title">EIDORA 0.2.x</h2>
-<p class="series-label">Series overview · Prototype</p>
+<p class="series-label">Series overview | Prototype</p>
 <p>EIDORA is open-source desktop software for researching cultural collections through embedding space exploration. The 0.2.x series brings collection preparation, metadata, embeddings, interactive discovery, and figure creation into one application.</p>
 <ul>
 <li><strong>Project and metadata:</strong> Start with a folder of media files or import existing metadata. Organize collection items, prepare thumbnails, and use metadata to guide exploration.</li>

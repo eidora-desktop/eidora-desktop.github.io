@@ -88,7 +88,7 @@ add the verified Windows entry:
 
 ```json
 "windows-x86_64": {
-  "requirements": "Windows 10 or 11 · x64",
+  "requirements": "Windows 10 or 11 | x64",
   "store_url": "https://apps.microsoft.com/detail/9P0WFNT5DZS5"
 }
 ```

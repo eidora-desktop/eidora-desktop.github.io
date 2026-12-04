@@ -3,10 +3,10 @@ from datetime import date
 import re
 
 PLATFORMS = {
-    "macos-arm64": ("macOS · Apple Silicon", ("dmg",)),
-    "macos-x86_64": ("macOS · Intel", ("dmg",)),
-    "windows-x86_64": ("Windows · x64", ()),
-    "linux-x86_64": ("Linux · x64", ("deb", "AppImage")),
+    "macos-arm64": ("macOS | Apple Silicon", ("dmg",)),
+    "macos-x86_64": ("macOS | Intel", ("dmg",)),
+    "windows-x86_64": ("Windows | x64", ()),
+    "linux-x86_64": ("Linux | x64", ("deb", "AppImage")),
 }
 REPOSITORY = "https://github.com/eidora-desktop/EIDORA"
 MAX_CATALOG_BYTES = 1024 * 1024

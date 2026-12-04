@@ -151,7 +151,7 @@ class SiteTests(unittest.TestCase):
             output = build(source)
             self.assertEqual(json.loads((output / "updates.json").read_text()), sample())
             landing = (output / "index.html").read_text()
-            self.assertIn("· Prototype</p>", landing)
+            self.assertIn("| Prototype</p>", landing)
             self.assertIn('href="/releases/#v0.2.0"', landing)
             self.assertIn(sample()["releases"]["0.2.0"]["platforms"]["macos-arm64"]["downloads"][0]["url"], landing)
             self.assertNotIn("0.2.0", (output / "download/index.html").read_text())
@@ -208,12 +208,12 @@ class SiteTests(unittest.TestCase):
         self.assertIn('class="prototype-badge">Experimental</span>', rendered)
         self.assertIn('0.2 series', rendered)
         self.assertIn('href="/experimental/#v0.2.1"', rendered)
-        self.assertIn(' · v0.2.0', rendered)
+        self.assertIn(' | v0.2.0', rendered)
         self.assertIn('aria-label="Download EIDORA 0.2.0 — Apple Silicon (M-Series)"', rendered)
         self.assertIn('aria-label="Download EIDORA 0.2.1 — AppImage"', rendered)
         self.assertIn('aria-label="Download EIDORA 0.2.1 — DEB package"', rendered)
         linux = rendered.split('id="linux-x86_64"', 1)[1].split('</article>', 1)[0]
-        self.assertEqual(linux.count(' · v0.2.1'), 2)
+        self.assertEqual(linux.count(' | v0.2.1'), 2)
         self.assertNotIn('v0.2.0', linux)
         for asset in assets:
             self.assertIn(asset["browser_download_url"], linux)
