@@ -261,10 +261,13 @@ class SiteTests(unittest.TestCase):
             self.assertIn("0.3.0", rendered)
             self.assertNotIn("0.1.0", rendered)
 
-    def test_distribution_pause_removes_downloads_and_update_recommendations(self):
+    def test_stable_release_recommends_all_platforms(self):
         catalog = validate_catalog(json.loads((ROOT / "updates.json").read_text()))
-        self.assertEqual(catalog["latest"], dict.fromkeys(PLATFORMS))
-        self.assertEqual(catalog["releases"], {})
+        self.assertEqual(catalog["latest"], {
+            "macos-arm64": "0.3.0", "macos-x86_64": "0.3.0",
+            "linux-x86_64": "0.3.0", "windows-x86_64": "0.3.0",
+        })
+        self.assertEqual(set(catalog["releases"]), {"0.3.0"})
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory)
             for name in ("index.html", "styles.css", "release-pages.css", "CNAME", "EIDORA_logo.svg", "updates.json"):
@@ -272,20 +275,13 @@ class SiteTests(unittest.TestCase):
             shutil.copytree(ROOT / "assets", source / "assets")
             output = build(source)
             self.assertEqual(json.loads((output / "updates.json").read_text()), catalog)
-            for name in ("index.html", "releases/index.html", "experimental/index.html"):
+            for name in ("index.html", "releases/index.html"):
                 rendered = (output / name).read_text()
-                self.assertIn("Coming soon", rendered)
-                self.assertIn("EIDORA 0.3.0 will be our first official release", rendered)
+                for platform in catalog["releases"]["0.3.0"]["platforms"].values():
+                    for asset in platform.get("downloads", []):
+                        self.assertIn(asset["url"], rendered)
+                self.assertIn("apps.microsoft.com/detail/9P0WFNT5DZS5", rendered)
                 self.assertNotIn('id="v0.2', rendered)
-                self.assertNotIn('id="installation"', rendered)
-                document = Links()
-                document.feed(rendered)
-                for url in document.urls:
-                    self.assertFalse(any(fragment in url for fragment in (
-                        "/releases/download/", "/releases/tag/", "apps.microsoft.com",
-                        "get.microsoft.com", "ms-windows-store:",
-                    )), f"{name}: distribution link remains: {url}")
-            self.assertIn("Coming soon", (ROOT / "index.html").read_text())
 
     def test_empty_experimental_catalog_is_explicit(self):
         from build_site import cards, history

@@ -1,10 +1,65 @@
 {
   "schema_version": 1,
   "latest": {
-    "macos-arm64": null,
-    "macos-x86_64": null,
-    "windows-x86_64": null,
-    "linux-x86_64": null
+    "macos-arm64": "0.3.0",
+    "macos-x86_64": "0.3.0",
+    "linux-x86_64": "0.3.0",
+    "windows-x86_64": "0.3.0"
   },
-  "releases": {}
+  "releases": {
+    "0.3.0": {
+      "published_at": "2026-12-04",
+      "channel": "stable",
+      "notes": "EIDORA 0.3.0 is the first official release, bringing media, embeddings, metadata, discovery and figures into one desktop workflow.\n\nImport and link collection data, compute embeddings with Model Zoo models, explore projections and groups, save snapshots, and prepare figures with configurable layouts, legends and captions.\n\nDownloads:\n- macOS 15 or later: Apple Silicon or Intel DMG. Both installers are Developer ID signed and notarized.\n- Linux x64 (tested on Ubuntu 24.04): AppImage or DEB.\n- Windows 10 or 11 x64: [Microsoft Store](https://apps.microsoft.com/detail/9P0WFNT5DZS5).\n\nEarlier versions were development prototypes; compatibility with projects saved by those versions is not guaranteed. SHA256SUMS covers the attached installers.\n\nBuilt from source commit 11a4fa512aa19b6b65adb765b0b7071866fa5d95 (build 47284465340). All four packaged builds passed their checks; signed Mac runtime checks passed on Apple Silicon and Intel under Rosetta. Separate-machine Mac installation checks remain unverified. An intermittent ONNX crash reported during the release audit could not be reproduced in the focused or packaged checks; it is not claimed as resolved.\n",
+      "platforms": {
+        "macos-arm64": {
+          "requirements": "macOS 15 or later",
+          "downloads": [
+            {
+              "format": "dmg",
+              "name": "EIDORA-0.3.0-macos-arm64.dmg",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.0/EIDORA-0.3.0-macos-arm64.dmg",
+              "size": 284815057,
+              "sha256": "080344fb1cb97fdada89523f7310843748ac1ea2670963bedfa250b3381b7b02"
+            }
+          ]
+        },
+        "macos-x86_64": {
+          "requirements": "macOS 15 or later",
+          "downloads": [
+            {
+              "format": "dmg",
+              "name": "EIDORA-0.3.0-macos-x86_64.dmg",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.0/EIDORA-0.3.0-macos-x86_64.dmg",
+              "size": 293147863,
+              "sha256": "48de93cd2fe1c752aba7439ca169a874682950f755443ecdc485230440072b53"
+            }
+          ]
+        },
+        "linux-x86_64": {
+          "requirements": "Linux x64 (tested on Ubuntu 24.04)",
+          "downloads": [
+            {
+              "format": "deb",
+              "name": "EIDORA-0.3.0-linux-x86_64.deb",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.0/EIDORA-0.3.0-linux-x86_64.deb",
+              "size": 287273612,
+              "sha256": "ba38f51cc9e6248840175547834c7c0d62d83c38dd8db61b505e07bc79145bd4"
+            },
+            {
+              "format": "AppImage",
+              "name": "EIDORA-0.3.0-linux-x86_64.AppImage",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.0/EIDORA-0.3.0-linux-x86_64.AppImage",
+              "size": 346941944,
+              "sha256": "d67cfca620463c747fa302186172e5fd1a07cb33f7b7bcfe2328cbeeb224fdf6"
+            }
+          ]
+        },
+        "windows-x86_64": {
+          "requirements": "Windows 10 or 11 · x64",
+          "store_url": "https://apps.microsoft.com/detail/9P0WFNT5DZS5"
+        }
+      }
+    }
+  }
 }
