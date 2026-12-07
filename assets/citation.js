@@ -8,7 +8,7 @@
     status.textContent = '';
     try {
       await navigator.clipboard.writeText(bibtex.value + '\n');
-      status.textContent = 'Copied. This entry is a placeholder.';
+      status.textContent = 'BibTeX copied.';
     } catch {
       bibtex.focus();
       bibtex.select();
@@ -21,11 +21,11 @@
     const url = URL.createObjectURL(file);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'eidora-citation-placeholder.bib';
+    link.download = 'eidora-citation.bib';
     document.body.append(link);
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    status.textContent = 'Placeholder .bib file prepared.';
+    status.textContent = 'Citation file prepared.';
   });
 })();
