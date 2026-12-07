@@ -31,7 +31,10 @@ below use the sRGB color space and correspond to [the site stylesheet](../../sty
 - [32-pixel favicon](favicon-32.png)
 
 The instrument logo uses teal patina, gold fittings, and bronze shading.
-The 16-pixel favicon uses a simplified mark for legibility at small sizes.
+The header app icon and both favicons use the approved simplified mark.
+The SVG stays sharp at the header’s 44px desktop and 34px mobile sizes.
+Favicons use the dedicated 16px and 32px app exports, including the extra
+32px margin. The instrument logo remains the full illustration.
 
 ## Typography
 
