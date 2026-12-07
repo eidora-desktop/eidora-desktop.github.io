@@ -122,8 +122,6 @@ h3 { font-size: 1.16rem; font-weight: 600; line-height: 1.4; letter-spacing: -.0
 .workflow-grid p { color: var(--muted); font-size: .9rem; line-height: 1.8; }
 /* Paper and citation */
 .paper-section { padding-block: 80px; }
-.paper-heading { padding-bottom: 2rem; border-bottom: 1px solid var(--rule); }
-.paper-heading .eyebrow { margin-bottom: .8rem; }
 .publication-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.1rem; }
 .publication-meta p { color: var(--muted); font-size: .9rem; }
 .preview-label { padding: .2rem .55rem; border: 1px solid var(--rule); border-radius: 3px; color: var(--gold-ink); font-size: .7rem; }
@@ -138,7 +136,9 @@ h3 { font-size: 1.16rem; font-weight: 600; line-height: 1.4; letter-spacing: -.0
 .paper-abstract { margin-top: 2.5rem; }
 .paper-abstract summary { font-size: .95rem; }
 .paper-abstract p { font-size: 1rem; line-height: 1.9; max-width: 85ch; color: var(--ink); margin-bottom: 1.75rem; }
-.citation-panel { padding: 1.5rem; background: var(--porcelain); border: 1px solid var(--rule); border-top: 3px solid var(--teal); border-radius: 4px; }
+.citation-panel { display: flex; flex-direction: column; padding: 1.5rem; background: var(--porcelain); border: 1px solid var(--rule); border-top: 3px solid var(--teal); border-radius: 4px; }
+.citation-panel > * { flex-shrink: 0; }
+.citation-panel .bibtex { flex-grow: 1; }
 .citation-panel h3 { font-family: var(--serif); font-size: 1.65rem; font-weight: 400; }
 .citation-request { margin-top: .7rem; font-size: .9rem; line-height: 1.75; }
 .bibtex-label { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; font-size: .8rem; font-weight: 600; }
@@ -148,7 +148,8 @@ h3 { font-size: 1.16rem; font-weight: 600; line-height: 1.4; letter-spacing: -.0
 .citation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1rem; }
 .citation-download { min-height: 44px; padding: .5rem 0; background: transparent; border: 0; color: var(--deep-teal); font-size: .78rem; text-decoration: underline; text-underline-offset: .24em; }
 .citation-download:hover { color: var(--teal); }
-.citation-status { min-height: 2.8em; margin-top: .65rem; color: var(--muted); font-size: .75rem; line-height: 1.4; }
+.citation-status:empty { display: none; }
+.citation-status { margin-top: .65rem; color: var(--muted); font-size: .75rem; line-height: 1.4; }
 /* Resources and native, keyboard-accessible FAQ disclosure controls */
 .resources-section { background: var(--porcelain); border-block: 1px solid var(--rule); padding-block: 80px; }
 .resource-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; }
@@ -160,7 +161,7 @@ a.resource-card:hover { border-color: var(--teal); background: var(--paper); col
 .resource-status { margin-top: auto; font-size: .75rem; color: var(--deep-teal); }
 a.resource-card .resource-status { text-decoration: underline; text-underline-offset: .24em; }
 .resource-pending .resource-status { color: var(--gold-ink); }
-.faq-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4rem; margin-top: 5rem; }
+.faq-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4rem; }
 .faq-layout > h2 { font-size: 2rem; padding-top: .6rem; }
 details { border-top: 1px solid var(--rule); }
 details:last-child { border-bottom: 1px solid var(--rule); }
@@ -254,7 +255,7 @@ details p { margin: 0 1.7rem 1.3rem .15rem; font-size: .84rem; line-height: 1.85
   .resource-card h3 { font-size: 1.05rem; }
   .resource-label { font-size: .75rem; letter-spacing: .04em; margin-bottom: 1.2rem; }
   .resource-status { font-size: .75rem; }
-  .faq-layout { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .faq-layout { grid-template-columns: 1fr; gap: 1.5rem; }
   .site-footer { flex-direction: column; align-items: start; gap: 1rem; }
   .footer-links { flex-wrap: wrap; gap: 1.5rem; }
 }
