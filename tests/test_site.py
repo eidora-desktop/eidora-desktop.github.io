@@ -261,13 +261,13 @@ class SiteTests(unittest.TestCase):
             self.assertIn("0.3.0", rendered)
             self.assertNotIn("0.1.0", rendered)
 
-    def test_stable_release_recommends_all_platforms(self):
+    def test_stable_release_recommends_available_platform_versions(self):
         catalog = validate_catalog(json.loads((ROOT / "updates.json").read_text()))
         self.assertEqual(catalog["latest"], {
-            "macos-arm64": "0.3.0", "macos-x86_64": "0.3.0",
-            "linux-x86_64": "0.3.0", "windows-x86_64": "0.3.0",
+            "macos-arm64": "0.3.1", "macos-x86_64": "0.3.1",
+            "linux-x86_64": "0.3.1", "windows-x86_64": "0.3.0",
         })
-        self.assertEqual(set(catalog["releases"]), {"0.3.0"})
+        self.assertEqual(set(catalog["releases"]), {"0.3.0", "0.3.1"})
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory)
             for name in ("index.html", "styles.css", "release-pages.css", "CNAME", "EIDORA_logo.svg", "updates.json"):
@@ -277,9 +277,11 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(json.loads((output / "updates.json").read_text()), catalog)
             for name in ("index.html", "releases/index.html"):
                 rendered = (output / name).read_text()
-                for platform in catalog["releases"]["0.3.0"]["platforms"].values():
-                    for asset in platform.get("downloads", []):
-                        self.assertIn(asset["url"], rendered)
+                versions = ("0.3.1",) if name == "index.html" else ("0.3.0", "0.3.1")
+                for version in versions:
+                    for platform in catalog["releases"][version]["platforms"].values():
+                        for asset in platform.get("downloads", []):
+                            self.assertIn(asset["url"], rendered)
                 self.assertIn("apps.microsoft.com/detail/9P0WFNT5DZS5", rendered)
                 self.assertNotIn('id="v0.2', rendered)
 

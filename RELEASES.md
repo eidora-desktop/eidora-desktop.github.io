@@ -2,9 +2,10 @@
 
 ## Distribution status
 
-EIDORA 0.3.0 is the first official release, available for macOS Apple Silicon,
-Intel Mac, Linux x64 and Windows through Microsoft Store. Previous pre-launch releases remain withdrawn;
-do not restore them to the catalog.
+EIDORA 0.3.1 is available for macOS Apple Silicon, Intel Mac and Linux x64.
+Windows remains at 0.3.0 in Microsoft Store until the 0.3.1 Store update is
+confirmed available. The first official release, 0.3.0, remains in release history.
+Previous pre-launch releases remain withdrawn; do not restore them to the catalog.
 
 ## Update catalog
 
@@ -111,7 +112,7 @@ channel labels. It does not automatically recommend every new experimental build
 
 When changing a platform recommendation, update the explicit
 publication regression in `tests/test_site.py`
-(`test_stable_release_recommends_all_platforms`), including its name and
+(`test_stable_release_recommends_available_platform_versions`), including its name and
 expected per-platform versions. For staggered releases, assert the intended mixed
 recommendations instead of requiring every platform to have the same version.
 
