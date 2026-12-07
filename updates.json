@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "latest": {
-    "macos-arm64": "0.3.0",
-    "macos-x86_64": "0.3.0",
-    "linux-x86_64": "0.3.0",
+    "macos-arm64": "0.3.1",
+    "macos-x86_64": "0.3.1",
+    "linux-x86_64": "0.3.1",
     "windows-x86_64": "0.3.0"
   },
   "releases": {
@@ -58,6 +58,56 @@
         "windows-x86_64": {
           "requirements": "Windows 10 or 11 | x64",
           "store_url": "https://apps.microsoft.com/detail/9P0WFNT5DZS5"
+        }
+      }
+    },
+    "0.3.1": {
+      "published_at": "2026-12-07",
+      "channel": "stable",
+      "notes": "EIDORA 0.3.1 improves reliability and polish following the first official 0.3.0 release.\n\nChanges:\n- Improve Discovery XLSX imports, including workbooks created by openpyxl, and preserve UTF-8 identifiers and item matching in HDF5/NumPy embedding imports.\n- Fix Discovery's initial view fitting during asynchronous loading and preserve restored snapshot cameras.\n- Preserve vivid point colours in GIF exports and handle consecutive identical frames correctly.\n- Reject unsafe media and preview storage paths before extraction or cleanup, protecting unrelated files and preview records.\n- Refine small app icons across platforms and remove gray frames around small macOS icons.\n- Use the preferred EIDORA preprint citation consistently while retaining the background citation refresh.\n\nDownloads:\n- macOS 15 or later: Apple Silicon or Intel DMG. Both installers are Developer ID signed and notarized.\n- Linux x64 (tested on Ubuntu 24.04): AppImage or DEB.\n- Windows 10 or 11 x64: version 0.3.1 has been submitted to Microsoft Store. The Store download remains at its currently available version until certification and rollout complete.\n\nSHA256SUMS covers the attached Mac/Linux installers. The Windows Store submission package is not a public release asset.\n\nBuilt from source commit c8ee21e12cd73649fbc95af4b9c73677d1c4055f (build 47825043055). All four packaged builds passed their checks, including 50 media checks per target. Signed Mac runtime checks passed in offscreen and Cocoa modes (Intel under Rosetta). Separate-machine installation/upgrade, audible output and NVIDIA hardware QA remain unverified. The previously reported intermittent ONNX crash is not claimed resolved by this patch.\n",
+      "platforms": {
+        "macos-arm64": {
+          "requirements": "macOS 15 or later",
+          "downloads": [
+            {
+              "format": "dmg",
+              "name": "EIDORA-0.3.1-macos-arm64.dmg",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.1/EIDORA-0.3.1-macos-arm64.dmg",
+              "size": 279271762,
+              "sha256": "43bb7a728e588b2f5bff0635fb8da1a77a3bcb130b2c4eeb2af045d12a70ceb8"
+            }
+          ]
+        },
+        "macos-x86_64": {
+          "requirements": "macOS 15 or later",
+          "downloads": [
+            {
+              "format": "dmg",
+              "name": "EIDORA-0.3.1-macos-x86_64.dmg",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.1/EIDORA-0.3.1-macos-x86_64.dmg",
+              "size": 289655942,
+              "sha256": "2cfde86d525d48c4eb505d1e03b0e5bd6e63de4b220d83305580dc5f7ec2b002"
+            }
+          ]
+        },
+        "linux-x86_64": {
+          "requirements": "Linux x64 (tested on Ubuntu 24.04)",
+          "downloads": [
+            {
+              "format": "deb",
+              "name": "EIDORA-0.3.1-linux-x86_64.deb",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.1/EIDORA-0.3.1-linux-x86_64.deb",
+              "size": 287238994,
+              "sha256": "e4b1ea9e3265dfa32a6c4cfb1393ae534af81c9a3746dc3e6633335084edf526"
+            },
+            {
+              "format": "AppImage",
+              "name": "EIDORA-0.3.1-linux-x86_64.AppImage",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.1/EIDORA-0.3.1-linux-x86_64.AppImage",
+              "size": 346868216,
+              "sha256": "eef0876d99a76d65e12005afb6a9613016dc5041e6c631dc6b13931a785ade87"
+            }
+          ]
         }
       }
     }
