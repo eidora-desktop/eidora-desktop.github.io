@@ -265,7 +265,7 @@ class SiteTests(unittest.TestCase):
         catalog = validate_catalog(json.loads((ROOT / "updates.json").read_text()))
         self.assertEqual(catalog["latest"], {
             "macos-arm64": "0.3.1", "macos-x86_64": "0.3.1",
-            "linux-x86_64": "0.3.1", "windows-x86_64": "0.3.0",
+            "linux-x86_64": "0.3.1", "windows-x86_64": "0.3.1",
         })
         self.assertEqual(set(catalog["releases"]), {"0.3.0", "0.3.1"})
         with tempfile.TemporaryDirectory() as directory:
@@ -274,7 +274,10 @@ class SiteTests(unittest.TestCase):
                 shutil.copyfile(ROOT / name, source / name)
             shutil.copytree(ROOT / "assets", source / "assets")
             output = build(source)
-            self.assertEqual(json.loads((output / "updates.json").read_text()), catalog)
+            self.assertEqual(json.loads((output / "updates.json").read_text()), {
+                "schema_version": 1, "latest": catalog["latest"],
+                "releases": {"0.3.1": catalog["releases"]["0.3.1"]},
+            })
             for name in ("index.html", "releases/index.html"):
                 rendered = (output / name).read_text()
                 versions = ("0.3.1",) if name == "index.html" else ("0.3.0", "0.3.1")
