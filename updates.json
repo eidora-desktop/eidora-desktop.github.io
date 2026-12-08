@@ -4,7 +4,7 @@
     "macos-arm64": "0.3.2",
     "macos-x86_64": "0.3.2",
     "linux-x86_64": "0.3.2",
-    "windows-x86_64": "0.3.1"
+    "windows-x86_64": "0.3.2"
   },
   "releases": {
     "0.3.0": {
@@ -118,7 +118,7 @@
     "0.3.2": {
       "published_at": "2026-12-08",
       "channel": "stable",
-      "notes": "EIDORA 0.3.2 makes the Advanced Filters query easier to control.\n\nChanges:\n- The existing advanced-query button now switches between Apply (play) and Pause (pause). Pausing disables the applied query while keeping it ready to resume, and the choice survives filter-mode switches and saved state.\n\nDownloads:\n- macOS 15 or later: Apple Silicon or Intel DMG. Both installers are Developer ID signed and notarized.\n- Linux x64 (tested on Ubuntu 24.04): AppImage or DEB.\n- Windows 10 or 11 x64: the previous Store version remains available until 0.3.2 passes Store certification.\n\nSHA256SUMS covers the attached Mac/Linux installers. The Windows Store submission package is not a public release asset.\n\nBuilt from source commit 1b7049869d73e9291177d9efa382f016cfddd5a6. All four packaged builds passed their checks. Signed Mac runtime checks passed in offscreen and Cocoa modes (Intel under Rosetta). Separate-machine installation/upgrade, audible output and NVIDIA hardware QA remain unverified. The previously reported intermittent ONNX crash is not claimed resolved by this patch.\n",
+      "notes": "EIDORA 0.3.2 makes the Advanced Filters query easier to control.\n\nChanges:\n- The existing advanced-query button now switches between Apply (play) and Pause (pause). Pausing disables the applied query while keeping it ready to resume, and the choice survives filter-mode switches and saved state.\n\nDownloads:\n- macOS 15 or later: Apple Silicon or Intel DMG. Both installers are Developer ID signed and notarized.\n- Linux x64 (tested on Ubuntu 24.04): AppImage or DEB.\n- Windows 10 or 11 x64: version 0.3.2 is available through [Microsoft Store](https://apps.microsoft.com/detail/9P0WFNT5DZS5).\n\nSHA256SUMS covers the attached Mac/Linux installers. The Windows Store submission package is not a public release asset.\n\nBuilt from source commit 1b7049869d73e9291177d9efa382f016cfddd5a6. All four packaged builds passed their checks. Signed Mac runtime checks passed in offscreen and Cocoa modes (Intel under Rosetta). Separate-machine installation/upgrade, audible output and NVIDIA hardware QA remain unverified. The previously reported intermittent ONNX crash is not claimed resolved by this patch.\n",
       "platforms": {
         "macos-arm64": {
           "requirements": "macOS 15 or later",
@@ -162,6 +162,10 @@
               "sha256": "49690a8e84b91fe2b40b70747962f4b913fcb337ba913c7acfea2a720397bf0f"
             }
           ]
+        },
+        "windows-x86_64": {
+          "requirements": "Windows 10 or 11 | x64",
+          "store_url": "https://apps.microsoft.com/detail/9P0WFNT5DZS5"
         }
       }
     }

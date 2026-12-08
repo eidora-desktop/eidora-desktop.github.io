@@ -265,7 +265,7 @@ class SiteTests(unittest.TestCase):
         catalog = validate_catalog(json.loads((ROOT / "updates.json").read_text()))
         self.assertEqual(catalog["latest"], {
             "macos-arm64": "0.3.2", "macos-x86_64": "0.3.2",
-            "linux-x86_64": "0.3.2", "windows-x86_64": "0.3.1",
+            "linux-x86_64": "0.3.2", "windows-x86_64": "0.3.2",
         })
         self.assertEqual(set(catalog["releases"]), {"0.3.0", "0.3.1", "0.3.2"})
         with tempfile.TemporaryDirectory() as directory:
@@ -276,8 +276,7 @@ class SiteTests(unittest.TestCase):
             output = build(source)
             self.assertEqual(json.loads((output / "updates.json").read_text()), {
                 "schema_version": 1, "latest": catalog["latest"],
-                "releases": {"0.3.1": catalog["releases"]["0.3.1"],
-                             "0.3.2": catalog["releases"]["0.3.2"]},
+                "releases": {"0.3.2": catalog["releases"]["0.3.2"]},
             })
             for name in ("index.html", "releases/index.html"):
                 rendered = (output / name).read_text()
