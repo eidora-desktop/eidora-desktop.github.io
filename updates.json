@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "latest": {
-    "macos-arm64": "0.3.1",
-    "macos-x86_64": "0.3.1",
-    "linux-x86_64": "0.3.1",
+    "macos-arm64": "0.3.2",
+    "macos-x86_64": "0.3.2",
+    "linux-x86_64": "0.3.2",
     "windows-x86_64": "0.3.1"
   },
   "releases": {
@@ -112,6 +112,56 @@
         "windows-x86_64": {
           "requirements": "Windows 10 or 11 | x64",
           "store_url": "https://apps.microsoft.com/detail/9P0WFNT5DZS5"
+        }
+      }
+    },
+    "0.3.2": {
+      "published_at": "2026-12-08",
+      "channel": "stable",
+      "notes": "EIDORA 0.3.2 makes the Advanced Filters query easier to control.\n\nChanges:\n- The existing advanced-query button now switches between Apply (play) and Pause (pause). Pausing disables the applied query while keeping it ready to resume, and the choice survives filter-mode switches and saved state.\n\nDownloads:\n- macOS 15 or later: Apple Silicon or Intel DMG. Both installers are Developer ID signed and notarized.\n- Linux x64 (tested on Ubuntu 24.04): AppImage or DEB.\n- Windows 10 or 11 x64: the previous Store version remains available until 0.3.2 passes Store certification.\n\nSHA256SUMS covers the attached Mac/Linux installers. The Windows Store submission package is not a public release asset.\n\nBuilt from source commit 1b7049869d73e9291177d9efa382f016cfddd5a6. All four packaged builds passed their checks. Signed Mac runtime checks passed in offscreen and Cocoa modes (Intel under Rosetta). Separate-machine installation/upgrade, audible output and NVIDIA hardware QA remain unverified. The previously reported intermittent ONNX crash is not claimed resolved by this patch.\n",
+      "platforms": {
+        "macos-arm64": {
+          "requirements": "macOS 15 or later",
+          "downloads": [
+            {
+              "format": "dmg",
+              "name": "EIDORA-0.3.2-macos-arm64.dmg",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.2/EIDORA-0.3.2-macos-arm64.dmg",
+              "size": 281298858,
+              "sha256": "cfe4d8e821d72f6066c8d994081605f7b773d3f0bdc4be468f5fe43ba01b87e9"
+            }
+          ]
+        },
+        "macos-x86_64": {
+          "requirements": "macOS 15 or later",
+          "downloads": [
+            {
+              "format": "dmg",
+              "name": "EIDORA-0.3.2-macos-x86_64.dmg",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.2/EIDORA-0.3.2-macos-x86_64.dmg",
+              "size": 294457153,
+              "sha256": "3563f090f8a826d4514710f58e2c820edc7538cc66f8131a1d1bfa54120af193"
+            }
+          ]
+        },
+        "linux-x86_64": {
+          "requirements": "Linux x64 (tested on Ubuntu 24.04)",
+          "downloads": [
+            {
+              "format": "deb",
+              "name": "EIDORA-0.3.2-linux-x86_64.deb",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.2/EIDORA-0.3.2-linux-x86_64.deb",
+              "size": 287231588,
+              "sha256": "1d9f4d473d7cf7424c393aaa9657f7eca6c8192c7d25e0834beb6d65cef8ea7c"
+            },
+            {
+              "format": "AppImage",
+              "name": "EIDORA-0.3.2-linux-x86_64.AppImage",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.2/EIDORA-0.3.2-linux-x86_64.AppImage",
+              "size": 346868216,
+              "sha256": "49690a8e84b91fe2b40b70747962f4b913fcb337ba913c7acfea2a720397bf0f"
+            }
+          ]
         }
       }
     }

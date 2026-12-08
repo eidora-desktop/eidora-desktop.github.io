@@ -264,10 +264,10 @@ class SiteTests(unittest.TestCase):
     def test_stable_release_recommends_available_platform_versions(self):
         catalog = validate_catalog(json.loads((ROOT / "updates.json").read_text()))
         self.assertEqual(catalog["latest"], {
-            "macos-arm64": "0.3.1", "macos-x86_64": "0.3.1",
-            "linux-x86_64": "0.3.1", "windows-x86_64": "0.3.1",
+            "macos-arm64": "0.3.2", "macos-x86_64": "0.3.2",
+            "linux-x86_64": "0.3.2", "windows-x86_64": "0.3.1",
         })
-        self.assertEqual(set(catalog["releases"]), {"0.3.0", "0.3.1"})
+        self.assertEqual(set(catalog["releases"]), {"0.3.0", "0.3.1", "0.3.2"})
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory)
             for name in ("index.html", "styles.css", "release-pages.css", "CNAME", "EIDORA_logo.svg", "updates.json"):
@@ -276,11 +276,12 @@ class SiteTests(unittest.TestCase):
             output = build(source)
             self.assertEqual(json.loads((output / "updates.json").read_text()), {
                 "schema_version": 1, "latest": catalog["latest"],
-                "releases": {"0.3.1": catalog["releases"]["0.3.1"]},
+                "releases": {"0.3.1": catalog["releases"]["0.3.1"],
+                             "0.3.2": catalog["releases"]["0.3.2"]},
             })
             for name in ("index.html", "releases/index.html"):
                 rendered = (output / name).read_text()
-                versions = ("0.3.1",) if name == "index.html" else ("0.3.0", "0.3.1")
+                versions = ("0.3.2",) if name == "index.html" else ("0.3.0", "0.3.1", "0.3.2")
                 for version in versions:
                     for platform in catalog["releases"][version]["platforms"].values():
                         for asset in platform.get("downloads", []):
