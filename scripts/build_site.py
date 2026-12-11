@@ -371,7 +371,7 @@ def build(source=ROOT):
     if output.exists():
         shutil.rmtree(output)
     output.mkdir()
-    for name in ("styles.css", "release-pages.css", "CNAME", "EIDORA_logo.svg"):
+    for name in ("styles.css", "release-pages.css", "CNAME", "favicon.ico", "EIDORA_logo.svg"):
         shutil.copyfile(source / name, output / name)
     shutil.copytree(source / "assets", output / "assets", ignore=shutil.ignore_patterns(".DS_Store", "*.md"))
     (output / "index.html").write_text(index)
