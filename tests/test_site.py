@@ -144,7 +144,7 @@ class SiteTests(unittest.TestCase):
     def test_generated_pages_and_local_links(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory)
-            for name in ("index.html", "styles.css", "release-pages.css", "CNAME", "EIDORA_logo.svg"):
+            for name in ("index.html", "styles.css", "release-pages.css", "CNAME", "favicon.ico", "EIDORA_logo.svg"):
                 shutil.copyfile(ROOT / name, source / name)
             shutil.copytree(ROOT / "assets", source / "assets")
             (source / "updates.json").write_text(json.dumps(sample()))
@@ -235,7 +235,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(set(experimental["releases"]), {"0.2.0", "0.3.0"})
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory)
-            for name in ("index.html", "styles.css", "release-pages.css", "CNAME", "EIDORA_logo.svg"):
+            for name in ("index.html", "styles.css", "release-pages.css", "CNAME", "favicon.ico", "EIDORA_logo.svg"):
                 shutil.copyfile(ROOT / name, source / name)
             shutil.copytree(ROOT / "assets", source / "assets")
             (source / "updates.json").write_text(json.dumps(data))
@@ -270,7 +270,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(set(catalog["releases"]), {"0.3.0", "0.3.1", "0.3.2"})
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory)
-            for name in ("index.html", "styles.css", "release-pages.css", "CNAME", "EIDORA_logo.svg", "updates.json"):
+            for name in ("index.html", "styles.css", "release-pages.css", "CNAME", "favicon.ico", "EIDORA_logo.svg", "updates.json"):
                 shutil.copyfile(ROOT / name, source / name)
             shutil.copytree(ROOT / "assets", source / "assets")
             output = build(source)
