@@ -2,7 +2,7 @@
 
 ## Distribution status
 
-EIDORA 0.3.2 is available for macOS Apple Silicon, Intel Mac, Linux x64, and
+EIDORA 0.3.3 is available for macOS Apple Silicon, Intel Mac, Linux x64, and
 Windows through Microsoft Store. Earlier official releases remain in release history.
 Previous pre-launch releases remain withdrawn; do not restore them to the catalog.
 
