@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "latest": {
-    "macos-arm64": "0.3.2",
-    "macos-x86_64": "0.3.2",
-    "linux-x86_64": "0.3.2",
-    "windows-x86_64": "0.3.2"
+    "macos-arm64": "0.3.3",
+    "macos-x86_64": "0.3.3",
+    "linux-x86_64": "0.3.3",
+    "windows-x86_64": "0.3.3"
   },
   "releases": {
     "0.3.0": {
@@ -160,6 +160,60 @@
               "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.2/EIDORA-0.3.2-linux-x86_64.AppImage",
               "size": 346868216,
               "sha256": "49690a8e84b91fe2b40b70747962f4b913fcb337ba913c7acfea2a720397bf0f"
+            }
+          ]
+        },
+        "windows-x86_64": {
+          "requirements": "Windows 10 or 11 | x64",
+          "store_url": "https://apps.microsoft.com/detail/9P0WFNT5DZS5"
+        }
+      }
+    },
+    "0.3.3": {
+      "published_at": "2026-12-15",
+      "channel": "stable",
+      "notes": "EIDORA 0.3.3 fixes multimodal model runs.\n\nChanges:\n- Selected media sources now pair through existing Item links or matching filename stems. The run dialog counts complete groups and skips unmatched files.\n\nDownloads:\n- macOS 15 or later: Apple Silicon or Intel DMG. Both installers are Developer ID signed and notarized.\n- Linux x64 (tested on Ubuntu 24.04): AppImage or DEB.\n- Windows 10 or 11 x64: version 0.3.3 is available through [Microsoft Store](https://apps.microsoft.com/detail/9P0WFNT5DZS5).\n\nSHA256SUMS covers the attached Mac/Linux installers. The Windows Store package is not a public release asset.\n\nBuilt from source commit 889eded3032c987a751e63c58b876e7fa5251534. The packaged builds passed their self-tests; signed Mac runtime checks passed on both architectures (Intel under Rosetta). Separate-machine installation and Windows WACK checks remain outside this release evidence.\n",
+      "platforms": {
+        "macos-arm64": {
+          "requirements": "macOS 15 or later",
+          "downloads": [
+            {
+              "format": "dmg",
+              "name": "EIDORA-0.3.3-macos-arm64.dmg",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.3/EIDORA-0.3.3-macos-arm64.dmg",
+              "size": 280933799,
+              "sha256": "8759a9d932d0b851d11aaf66f3bdb1b4c8f4c25721eb40d3ed2681b13614fd11"
+            }
+          ]
+        },
+        "macos-x86_64": {
+          "requirements": "macOS 15 or later",
+          "downloads": [
+            {
+              "format": "dmg",
+              "name": "EIDORA-0.3.3-macos-x86_64.dmg",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.3/EIDORA-0.3.3-macos-x86_64.dmg",
+              "size": 294608032,
+              "sha256": "3e0d74d7655dbd1bac721e93972eec0dff8a98422b82a7a7d1c982fe318a2109"
+            }
+          ]
+        },
+        "linux-x86_64": {
+          "requirements": "Linux x64 (tested on Ubuntu 24.04)",
+          "downloads": [
+            {
+              "format": "deb",
+              "name": "EIDORA-0.3.3-linux-x86_64.deb",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.3/EIDORA-0.3.3-linux-x86_64.deb",
+              "size": 287230886,
+              "sha256": "e6de9ab630fa5b5ee57037506e713b9165f517f373411c15305ca81884a0ae46"
+            },
+            {
+              "format": "AppImage",
+              "name": "EIDORA-0.3.3-linux-x86_64.AppImage",
+              "url": "https://github.com/eidora-desktop/EIDORA/releases/download/v0.3.3/EIDORA-0.3.3-linux-x86_64.AppImage",
+              "size": 346888696,
+              "sha256": "df729fbf9a94fd4d082446c6648c742420976bcf79471ef55e1b8cd85ca26b8b"
             }
           ]
         },
